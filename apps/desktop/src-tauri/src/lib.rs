@@ -55,6 +55,21 @@ pub mod window_state;
 use std::sync::Arc;
 use tauri::Manager;
 
+/// WebKitGTK paints on the GPU with 4x multisampling: an edge pixel gets one of
+/// five coverage levels, so small icons look jagged on 1x displays whatever the
+/// icon. CPU painting has full antialiasing (compositing stays on the GPU) at
+/// the price of more CPU time while scrolling. A value set by the user wins:
+/// `WEBKIT_SKIA_ENABLE_CPU_RENDERING=0` goes back to GPU painting. Must run
+/// before any thread starts (set_var) and before the first webview, whose web
+/// process inherits the environment.
+#[cfg(target_os = "linux")]
+fn prefer_smooth_vector_rendering() {
+    const CPU_RENDERING: &str = "WEBKIT_SKIA_ENABLE_CPU_RENDERING";
+    if std::env::var_os(CPU_RENDERING).is_none() {
+        std::env::set_var(CPU_RENDERING, "1");
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     paths::ensure_dirs().expect("failed to create app home");
@@ -95,6 +110,8 @@ pub fn run() {
         }
         return;
     }
+    #[cfg(target_os = "linux")]
+    prefer_smooth_vector_rendering();
     // A .app launched from Finder/Launchpad gets the launchd PATH
     // (/usr/bin:/bin:…), so `which::which` can't see CLIs installed via
     // homebrew/npm/nvm and every engine greys out. The login shell's PATH
