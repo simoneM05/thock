@@ -32,6 +32,20 @@ export function changelogEntryFor(version: string): ChangelogEntry | undefined {
 
 export const CHANGELOG_DATA: ChangelogEntry[] = [
   {
+    version: "0.4.1",
+    date: "2026-12-26",
+    content: {
+      en: `# Smooth icons on Linux
+
+On Linux, small icons had jagged edges on ordinary (not high-density) screens, whichever icon it was. Now their edges are smooth.
+
+## Fixes
+
+- **Icons:** Iko now draws the interface with full edge smoothing on Linux. It uses a little more processor while you scroll; if you prefer the old way, start Iko with \`WEBKIT_SKIA_ENABLE_CPU_RENDERING=0\`.
+- **Window icon:** on Linux desktops that take the icon from the window, Iko gives a large one instead of a tiny one stretched to fit.`,
+    },
+  },
+  {
     version: "0.4.0",
     date: "2026-12-25",
     content: {
