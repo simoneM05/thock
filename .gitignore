@@ -39,3 +39,6 @@ CLAUDE.md
 # Local verification artifacts (CI bundles, screenshots) — distribute via
 # CI artifact attachments or release assets, never the git history.
 artifacts/
+
+# Local sccache cache (.cargo/config.toml), up to 15 GB
+/.cache/
